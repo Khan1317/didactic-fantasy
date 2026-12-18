@@ -39,6 +39,6 @@ Reglas:
 
 ## Estado y convenciones
 
-- Estado actual: Etapa 1 (Fundamentos), iteración 1.1 completada. `Program.cs` solo imprime un mensaje y `SolutionSmokeTests` es una prueba de humo provisional que se sustituye en la 1.2. Todavía no hay lógica de juego.
+- Estado actual: Etapa 1 (Fundamentos), iteración 1.2 completada. Primeros tipos de Domain en `src/RpgGame.Domain/Common/`: `StatBlock` y `Health` (records inmutables con validación en el constructor), con tests en `tests/RpgGame.Domain.Tests/Common/`. `Program.cs` todavía solo imprime un mensaje; la primera demo jugable llega en la 1.5 y aún no existen personajes, daño ni combate.
 - Tests con xUnit en `tests/RpgGame.<Capa>.Tests`, en espejo de la carpeta que prueban. Un tipo por archivo; namespace = carpeta.
 - Al cerrar una iteración: actualiza `README.md` (Estado actual y hoja de ruta), añade un ADR numerado en `docs/adr/` si hubo decisión arquitectónica, y ejecuta `dotnet build` y `dotnet test`.

@@ -6,8 +6,8 @@ El proyecto tiene también un objetivo didáctico: aprender arquitectura de soft
 
 ## Estado actual
 
-- **Etapa 1 — Fundamentos**, iteración **1.1** completada: esqueleto de la solución, proyectos, referencias entre capas, primer test de humo, README y ADR iniciales.
-- La consola solo muestra un mensaje de arranque; la primera demo jugable (crear el grupo y atacar una vez) llegará en la iteración 1.5.
+- **Etapa 1 — Fundamentos**, iteración **1.2** completada: esqueleto de la solución y referencias entre capas (1.1), y primeros objetos de valor del dominio con sus invariantes y pruebas unitarias: `StatBlock` (atributos) y `Health` (salud) (1.2).
+- La consola sigue mostrando solo un mensaje de arranque; la primera demo jugable (crear el grupo y atacar una vez) llegará en la iteración 1.5.
 
 ## Requisitos
 
@@ -59,7 +59,7 @@ Detalles y alternativas consideradas en el registro de decisiones:
 
 | Etapa | Foco | Estado |
 |---|---|---|
-| 1. Fundamentos | Solución, capas, atributos, salud, daño, curación, personajes, enemigos, tests | En curso (1.1 completada) |
+| 1. Fundamentos | Solución, capas, atributos, salud, daño, curación, personajes, enemigos, tests | En curso (1.2 completada) |
 | 2. Combate | Turnos, acciones, ataque físico, magia, habilidades, estados, IA, recompensas | Pendiente |
 | 3. Progresión | Experiencia, niveles, atributos derivados, trabajos, habilidades | Pendiente |
 | 4. Inventario y equipo | Objetos, armas, armaduras, accesorios, consumibles, tiendas | Pendiente |
