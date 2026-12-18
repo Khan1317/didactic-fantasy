@@ -7,6 +7,7 @@ Proyecto didáctico: RPG por turnos en C#/.NET sin motor gráfico (Godot 4 .NET 
 - Responde y documenta en español. Identificadores de código (clases, métodos, variables, carpetas) en inglés; comentarios/XML docs y textos del jugador en español.
 - Trabaja por iteraciones pequeñas: explica problema, conceptos, diseño y decisiones antes de tocar código; después implementa, explica lo hecho, añade tests, ejecuta y propón ejercicios.
 - No adelantes trabajo de iteraciones o etapas no pedidas ni cambies mucho código sin explicarlo antes. No avances de etapa sin explicar lo construido y esperar aprobación.
+- No hagas `git commit` ni `git push`: al terminar una iteración deja los cambios en el árbol de trabajo y sugiere al usuario un mensaje de commit para que lo ejecute él.
 - No copies personajes, historia, música, gráficos ni recursos de Final Fantasy; solo conceptos generales de JRPG.
 
 ## Arquitectura (no romper)
@@ -39,6 +40,6 @@ Reglas:
 
 ## Estado y convenciones
 
-- Estado actual: Etapa 1 (Fundamentos), iteración 1.2 completada. Primeros tipos de Domain en `src/RpgGame.Domain/Common/`: `StatBlock` y `Health` (records inmutables con validación en el constructor), con tests en `tests/RpgGame.Domain.Tests/Common/`. `Program.cs` todavía solo imprime un mensaje; la primera demo jugable llega en la 1.5 y aún no existen personajes, daño ni combate.
+- Estado actual: Etapa 1 (Fundamentos), iteración 1.3 completada. Domain tiene `StatBlock` y `Health` en `src/RpgGame.Domain/Common/` (records inmutables; `Health.TakeDamage` y `Health.Heal` devuelven instancias nuevas y limitan el resultado a `0..Max`) y `DamageCalculator` en `src/RpgGame.Domain/Combat/` (daño físico y mágico con mínimo 1). Tests en `tests/RpgGame.Domain.Tests/Common/` y `.../Combat/`. `Program.cs` todavía solo imprime un mensaje; la primera demo jugable llega en la 1.5 y aún no existen personajes, enemigos ni combate.
 - Tests con xUnit en `tests/RpgGame.<Capa>.Tests`, en espejo de la carpeta que prueban. Un tipo por archivo; namespace = carpeta.
 - Al cerrar una iteración: actualiza `README.md` (Estado actual y hoja de ruta), añade un ADR numerado en `docs/adr/` si hubo decisión arquitectónica, y ejecuta `dotnet build` y `dotnet test`.

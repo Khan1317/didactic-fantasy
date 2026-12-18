@@ -38,4 +38,34 @@ public sealed record Health
 
     /// <summary>Crea una salud llena: la salud actual es igual a la máxima.</summary>
     public static Health Full(int max) => new(max, max);
+
+    /// <summary>
+    /// Devuelve una salud nueva tras recibir daño. La salud actual nunca baja de cero:
+    /// si el daño iguala o supera la salud restante, el resultado queda en cero.
+    /// </summary>
+    /// <param name="amount">Cantidad de daño. Debe ser cero o positiva.</param>
+    /// <returns>Una nueva instancia de <see cref="Health"/> con el daño aplicado.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Si <paramref name="amount"/> es negativo.</exception>
+    public Health TakeDamage(int amount)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(amount);
+
+        return new Health(Math.Max(0, Current - amount), Max);
+    }
+
+    /// <summary>
+    /// Devuelve una salud nueva tras curarse. La salud actual nunca supera la máxima:
+    /// si la curación excede lo que falta, el resultado queda en <see cref="Max"/>.
+    /// </summary>
+    /// <param name="amount">Cantidad curada. Debe ser cero o positiva.</param>
+    /// <returns>Una nueva instancia de <see cref="Health"/> con la curación aplicada.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Si <paramref name="amount"/> es negativo.</exception>
+    public Health Heal(int amount)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(amount);
+
+        // Sumamos en long para que una cantidad enorme (p. ej. int.MaxValue) no desborde el int.
+        var healedCurrent = (int)Math.Min(Max, Current + (long)amount);
+        return new Health(healedCurrent, Max);
+    }
 }
