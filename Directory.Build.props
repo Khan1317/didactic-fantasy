@@ -1,0 +1,18 @@
+<Project>
+
+  <!--
+    Ajustes comunes a todos los proyectos de la solución.
+    Cada proyecto puede sobrescribirlos si alguna vez lo necesita.
+  -->
+  <PropertyGroup>
+    <!-- El compilador avisa cuando un valor podría ser null y no lo comprobamos. -->
+    <Nullable>enable</Nullable>
+
+    <!-- No hace falta escribir los using más habituales (System, System.Linq, etc.). -->
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Cualquier aviso del compilador se trata como error: no ignoramos señales. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Domain no tiene ProjectReference ni PackageReference a propósito:
+    el compilador garantiza que no puede depender de ninguna otra capa.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+</Project>

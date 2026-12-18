@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RpgGame.Application\RpgGame.Application.csproj" />
+    <ProjectReference Include="..\RpgGame.Domain\RpgGame.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
